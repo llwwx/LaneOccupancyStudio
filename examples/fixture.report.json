@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "lanes": 2,
+    "span": 9,
+    "peak_concurrency": 3,
+    "busy_any": 9,
+    "idle": 0
+  },
+  "details": {
+    "lanes": [
+      {
+        "lane": "GPU",
+        "busy": 9,
+        "overlap": 1,
+        "peak": 2,
+        "intervals": [
+          {
+            "id": "read",
+            "lane": "GPU",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "id": "fit",
+            "lane": "GPU",
+            "start": 3,
+            "end": 9
+          }
+        ]
+      },
+      {
+        "lane": "CPU",
+        "busy": 6,
+        "overlap": 0,
+        "peak": 1,
+        "intervals": [
+          {
+            "id": "scan",
+            "lane": "CPU",
+            "start": 1,
+            "end": 5
+          },
+          {
+            "id": "save",
+            "lane": "CPU",
+            "start": 7,
+            "end": 9
+          }
+        ]
+      }
+    ],
+    "visible": [
+      {
+        "lane": "GPU",
+        "busy": 9,
+        "overlap": 1,
+        "peak": 2,
+        "intervals": [
+          {
+            "id": "read",
+            "lane": "GPU",
+            "start": 0,
+            "end": 4
+          },
+          {
+            "id": "fit",
+            "lane": "GPU",
+            "start": 3,
+            "end": 9
+          }
+        ]
+      },
+      {
+        "lane": "CPU",
+        "busy": 6,
+        "overlap": 0,
+        "peak": 1,
+        "intervals": [
+          {
+            "id": "scan",
+            "lane": "CPU",
+            "start": 1,
+            "end": 5
+          },
+          {
+            "id": "save",
+            "lane": "CPU",
+            "start": 7,
+            "end": 9
+          }
+        ]
+      }
+    ],
+    "begin": 0,
+    "end": 9
+  },
+  "artifact": null
+}
