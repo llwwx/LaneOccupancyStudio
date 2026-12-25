@@ -1,0 +1,16 @@
+{
+  "type": "select",
+  "label": "Display",
+  "options": [
+    [
+      "all",
+      "All intervals"
+    ],
+    [
+      "overlap",
+      "Overlapping lanes"
+    ]
+  ],
+  "default": "all",
+  "alternate": "overlap"
+}

@@ -1,0 +1,1 @@
+{"intervals": [{"id": "read", "lane": "GPU", "start": 0, "end": 4}, {"id": "fit", "lane": "GPU", "start": 3, "end": 9}, {"id": "scan", "lane": "CPU", "start": 1, "end": 5}, {"id": "save", "lane": "CPU", "start": 7, "end": 9}]}
