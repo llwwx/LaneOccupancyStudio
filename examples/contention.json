@@ -1,0 +1,16 @@
+{
+  "count": 1,
+  "windows": [
+    {
+      "lane": "GPU",
+      "start": 3,
+      "end": 4,
+      "peak": 2,
+      "peak_at": 3,
+      "witnesses": [
+        "read",
+        "fit"
+      ]
+    }
+  ]
+}

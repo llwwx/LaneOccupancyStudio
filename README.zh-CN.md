@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="LaneOccupancyStudio · 区分忙碌时长和同时运行的任务数。" width="960">
+<img src="assets/banner.zh-CN.svg" alt="LaneOccupancyStudio · 区分忙碌时长和同时运行的任务数。" width="730">
 
 **区分忙碌时长和同时运行的任务数。**
 
@@ -11,6 +11,12 @@
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
+
+**1 分钟上手** · [下载并解压](https://github.com/llwwx/LaneOccupancyStudio/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A**。全程在浏览器本地运行。
+
+流水线示例 A 中，`read` 在 0 到 4 占用 GPU，`fit` 从 3 持续到 9。两者的冲突区间是 **[3, 4)**。切到示例 B，端点刚好相接，同一通道没有冲突。
+
+时间单位须一致。重叠表示同时活动，是否超出容量需结合设备判断。 [查看输入](examples/fixture.json) · [核对结果](examples/contention.json)
 
 ## 使用场景
 
@@ -31,6 +37,18 @@
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
 <img src="assets/demo.zh-CN.svg" alt="Node.js · fixture.json · 并发峰值 · 示例 A" width="960">
+
+### 定位重叠区间
+
+在 **Example A** 下点击 **Save contention.json**，即可单独下载[示例明细](examples/contention.json)。**Download report** 仍导出原版 v1 报告。
+
+按通道扫描并合并并发数至少为 2 的相邻区间。`peak_at` 指首次达到峰值的时刻。即使峰值大于 2，`witnesses` 也只列当时运行的两个任务。显示筛选不改变下载内容，零时长事件不占用通道。
+
+用 Node.js 22 或更高版本在仓库根目录调用 `contentionWindows`，核对示例 A 的 `windows[0].peak`，预期输出 `2`。
+
+```sh
+node -p "require('./core.cjs').contentionWindows(require('./examples/fixture.json')).windows[0].peak"
+```
 
 ## 计算方法
 

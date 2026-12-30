@@ -144,4 +144,78 @@ function render(r) {
   );
 }
 
-if (typeof module !== "undefined") module.exports = { analyze, render };
+// Apply all changes at a boundary before testing the next half-open interval.
+function contentionWindows(d) {
+  return scanWindows(analyze(d));
+}
+function scanWindows(report) {
+  const windows = [];
+  for (const { lane, intervals } of report.details.lanes) {
+    const events = new Map();
+    for (const { start, end, id } of intervals) {
+      if (start === end) continue;
+      for (const [time, enter] of [
+        [start, true],
+        [end, false],
+      ]) {
+        if (!events.has(time)) events.set(time, []);
+        events.get(time).push({ id, enter });
+      }
+    }
+    const times = [...events.keys()].sort((a, b) => a - b),
+      active = new Set();
+    let window = null;
+    for (let i = 0; i + 1 < times.length; i++) {
+      const t = times[i];
+      for (const { id, enter } of events.get(t)) {
+        if (enter) active.add(id);
+        else active.delete(id);
+      }
+      if (active.size < 2) {
+        window = null;
+        continue;
+      }
+      if (!window) {
+        window = { lane, start: t, end: t, peak: 0, peak_at: t, witnesses: [] };
+        windows.push(window);
+      }
+      window.end = times[i + 1];
+      if (active.size > window.peak) {
+        window.peak = active.size;
+        window.peak_at = t;
+        const ids = active.values();
+        window.witnesses = [ids.next().value, ids.next().value];
+      }
+    }
+  }
+  windows.sort((a, b) => a.start - b.start);
+  return { count: windows.length, windows };
+}
+function renderWindows(x) {
+  if (!x.count) return "<p>No simultaneous work within any lane.</p>";
+  return (
+    '<div class="insight"><strong>' +
+    x.count +
+    "</strong> continuous overlap window" +
+    (x.count === 1 ? "" : "s") +
+    "</div>" +
+    table(
+      ["Lane", "Window [start, end)", "Peak", "First peak", "Two active tasks"],
+      x.windows
+        .slice(0, 30)
+        .map((w) => [
+          w.lane,
+          "[" + w.start + ", " + w.end + ")",
+          w.peak,
+          w.peak_at,
+          w.witnesses.join(" + "),
+        ]),
+    ) +
+    '<p class="helper">' +
+    (x.count > 30 ? "Showing first 30. " : "") +
+    "Touching endpoints and zero-duration markers add no load.</p>"
+  );
+}
+
+if (typeof module !== "undefined")
+  module.exports = { analyze, render, contentionWindows, renderWindows };

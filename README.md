@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="LaneOccupancyStudio · Separate busy time from concurrent work." width="960">
+<img src="assets/banner.svg" alt="LaneOccupancyStudio · Separate busy time from concurrent work." width="730">
 
 **Separate busy time from concurrent work.**
 
@@ -11,6 +11,12 @@
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
+
+**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/LaneOccupancyStudio/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A**. The page runs locally in your browser.
+
+In a pipeline trace, `read` occupies the GPU from 0 to 4 and `fit` from 3 to 9. Example A isolates **[3, 4)** as a conflict. Example B has touching endpoints and no same-lane conflict.
+
+One time unit throughout. Overlap reveals simultaneous activity, without assuming a capacity limit. [See the input](examples/fixture.json) · [Check the result](examples/contention.json)
 
 ## Why it helps
 
@@ -31,6 +37,18 @@ Two tasks may share a device for only part of their duration. Example A keeps at
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
 <img src="assets/demo.svg" alt="Node.js · fixture.json · Peak concurrency · Example A" width="960">
+
+### Where work overlaps
+
+On **Example A**, click **Save contention.json** for the [separate diagnostic file](examples/contention.json). **Download report** still exports the original v1 report.
+
+For each lane the sweep joins adjacent spans whose concurrency is at least two. `peak_at` marks the first instant of the maximum and `witnesses` names two tasks active there, even for higher peaks. The display filter never removes windows from the download. Zero-duration events carry no load.
+
+From the project root with Node.js 22 or newer, check `windows[0].peak` for Example A using `contentionWindows`. Expected output is `2`.
+
+```sh
+node -p "require('./core.cjs').contentionWindows(require('./examples/fixture.json')).windows[0].peak"
+```
 
 ## How it works
 
