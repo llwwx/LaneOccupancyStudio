@@ -1,22 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="LaneOccupancyStudio · Separate busy time from concurrent work." width="730">
-
-**Separate busy time from concurrent work.**
-
-<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.svg" width="100%" alt="LaneOccupancyStudio · Catch the moment two tasks overlap.">
 
 **English** · [简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/llwwx/LaneOccupancyStudio/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/LaneOccupancyStudio/actions/workflows/ci.yml) · [Issues](https://github.com/llwwx/LaneOccupancyStudio/issues)
+
+**Inspect CPU and GPU timelines offline. Find overlapping tasks, their first peak and the intervals that prove it.**
+
+</div>
+
+> **One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/LaneOccupancyStudio/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A · GPU contention**. Everything runs offline.
+>
+> In a pipeline trace, `read` occupies the GPU from 0 to 4 and `fit` from 3 to 9. Example A isolates **[3, 4)** as a conflict. Example B has touching endpoints and no same-lane conflict.
+
+One time unit throughout. Overlap reveals simultaneous activity, without assuming a capacity limit. [See the input](examples/fixture.json) · [Check the result](examples/contention.json)
+
+<a href="assets/demo.png"><img src="assets/demo.png" alt="The GPU tasks read and fit overlap from 3 to 4 while scan uses the CPU." width="100%"></a>
+
+<div align="center">
 
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
-
-**One-minute demo** · [Download and extract the ZIP](https://github.com/llwwx/LaneOccupancyStudio/archive/refs/heads/main.zip), open [index.html](index.html) and select **Example A**. The page runs locally in your browser.
-
-In a pipeline trace, `read` occupies the GPU from 0 to 4 and `fit` from 3 to 9. Example A isolates **[3, 4)** as a conflict. Example B has touching endpoints and no same-lane conflict.
-
-One time unit throughout. Overlap reveals simultaneous activity, without assuming a capacity limit. [See the input](examples/fixture.json) · [Check the result](examples/contention.json)
 
 ## Why it helps
 
@@ -32,7 +36,9 @@ Two tasks may share a device for only part of their duration. Example A keeps at
 
 1. [Download and extract the ZIP](https://github.com/llwwx/LaneOccupancyStudio/archive/refs/heads/main.zip). Open [index.html](index.html) **from the extracted folder**. The single page runs offline without Node.js, an account or a server.
 2. Choose **Overlapping lanes**. In **Example A** only GPU remains. **Example B** has a global peak of 2 and no same-lane overlap, so its filtered table is empty.
-3. Use **Open local JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`.
+3. Use **Open JSON** or edit the JSON directly, then click **Analyze**. **Download report** saves `report.json`.
+
+**Reading the view** · Read the tracks from left to right. In the highlighted interval, two GPU jobs share a lane while a third job runs on the CPU.
 
 [Example A](examples/fixture.json) · [Example B](examples/variant.json) · [Browser screenshot](assets/demo.png)
 
@@ -124,6 +130,8 @@ Overlap shows simultaneous work in your trace. It cannot identify queue causes o
 The examples are synthetic. Files opened in the browser are limited to 3,000,000 bytes. Data stays in the tab until you save a report. Reports may contain your input values. Use distinct JSON keys and finite numbers. The editor uses JavaScript `JSON.parse` and duplicate keys keep the last value.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) covers Node.js 22 and 24 on Linux, Windows and macOS. No packages are required.
 

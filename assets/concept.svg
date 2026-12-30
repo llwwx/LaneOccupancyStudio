@@ -1,40 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title" lang="en">
 <title id="title">One GPU overlap, three tasks in flight From 3 to 4, read and fit share the GPU while scan runs on the CPU.</title>
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="344" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
-<text x="34" y="45" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26.00" font-weight="650" letter-spacing="0" fill="#f6f9ff">One GPU overlap, three tasks in flight</text>
-<path d="M35 62L925 62" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<path d="M35 285L925 285" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
+<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0E1121"/><stop offset="1" stop-color="#202137"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="344" rx="11" fill="url(#bg)" stroke="none" opacity="1"/>
+<text xml:space="preserve" style="white-space:pre" x="34" y="45" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26.00" font-weight="650" letter-spacing="0" fill="#F6F4FF">One GPU overlap, three tasks in flight</text>
+<path d="M35 62L925 62" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<path d="M35 285L925 285" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
 <rect x="35" y="307" width="4" height="16" rx="2" fill="#77dfc1" stroke="none" opacity="1"/>
-<text x="52" y="321" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">From 3 to 4, read and fit share the GPU while scan runs on the CPU.</text>
-<path d="M197 99L197 260" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="197" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">0</text>
-<path d="M271.556 99L271.556 260" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="271.556" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">1</text>
-<path d="M346.111 99L346.111 260" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="346.111" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">2</text>
-<path d="M420.667 99L420.667 260" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="420.667" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">3</text>
-<path d="M495.222 99L495.222 260" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="495.222" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">4</text>
-<path d="M569.778 99L569.778 260" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="569.778" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">5</text>
-<path d="M644.333 99L644.333 260" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="644.333" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">6</text>
-<path d="M718.889 99L718.889 260" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="718.889" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">7</text>
-<path d="M793.444 99L793.444 260" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="793.444" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">8</text>
-<path d="M868 99L868 260" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="868" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#9db3ce">9</text>
-<rect x="420.667" y="102" width="74.5556" height="152" rx="2" fill="#ffbf81" stroke="none" opacity="0.13"/>
-<text x="38" y="126" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">GPU / read</text>
+<text xml:space="preserve" style="white-space:pre" x="52" y="321" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="400" letter-spacing="0" fill="#C5CEE7">From 3 to 4, read and fit share the GPU while scan runs on the CPU.</text>
+<path d="M197 99L197 260" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="197" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#ABB4CB">0</text>
+<path d="M271.556 99L271.556 260" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="271.556" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#ABB4CB">1</text>
+<path d="M346.111 99L346.111 260" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="346.111" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#ABB4CB">2</text>
+<path d="M420.667 99L420.667 260" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="420.667" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#ABB4CB">3</text>
+<path d="M495.222 99L495.222 260" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="495.222" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#ABB4CB">4</text>
+<path d="M569.778 99L569.778 260" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="569.778" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#ABB4CB">5</text>
+<path d="M644.333 99L644.333 260" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="644.333" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#ABB4CB">6</text>
+<path d="M718.889 99L718.889 260" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="718.889" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#ABB4CB">7</text>
+<path d="M793.444 99L793.444 260" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="793.444" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#ABB4CB">8</text>
+<path d="M868 99L868 260" stroke="#494D60" stroke-width="1" stroke-dasharray="none"/>
+<text xml:space="preserve" style="white-space:pre" x="868" y="91" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="14.00" font-weight="400" letter-spacing="0" fill="#ABB4CB">9</text>
+<rect x="420.667" y="102" width="74.5556" height="152" rx="2" fill="#FFBC7F" stroke="none" opacity="0.13"/>
+<text xml:space="preserve" style="white-space:pre" x="38" y="126" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="600" letter-spacing="0" fill="#F6F4FF">GPU / read</text>
 <rect x="197" y="109" width="298.222" height="20" rx="5" fill="#77dfc1" stroke="none" opacity="1"/>
-<text x="38" y="164" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">GPU / fit</text>
+<text xml:space="preserve" style="white-space:pre" x="38" y="164" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="600" letter-spacing="0" fill="#F6F4FF">GPU / fit</text>
 <rect x="420.667" y="147" width="447.333" height="20" rx="5" fill="#77dfc1" stroke="none" opacity="1"/>
-<text x="38" y="202" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">CPU / scan</text>
-<rect x="271.556" y="185" width="298.222" height="20" rx="5" fill="#8ebaff" stroke="none" opacity="1"/>
-<text x="38" y="240" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">CPU / save</text>
-<rect x="718.889" y="223" width="149.111" height="20" rx="5" fill="#8ebaff" stroke="none" opacity="1"/>
-<text x="457.944" y="275" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="13.00" font-weight="600" letter-spacing="0" fill="#ffbf81">3 → 4</text>
+<text xml:space="preserve" style="white-space:pre" x="38" y="202" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="600" letter-spacing="0" fill="#F6F4FF">CPU / scan</text>
+<rect x="271.556" y="185" width="298.222" height="20" rx="5" fill="#C0AEFF" stroke="none" opacity="1"/>
+<text xml:space="preserve" style="white-space:pre" x="38" y="240" text-anchor="start" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17.00" font-weight="600" letter-spacing="0" fill="#F6F4FF">CPU / save</text>
+<rect x="718.889" y="223" width="149.111" height="20" rx="5" fill="#C0AEFF" stroke="none" opacity="1"/>
+<text xml:space="preserve" style="white-space:pre" x="457.944" y="275" text-anchor="middle" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="13.00" font-weight="600" letter-spacing="0" fill="#FFBC7F">3 → 4</text>
 </svg>

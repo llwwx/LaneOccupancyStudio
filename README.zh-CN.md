@@ -1,22 +1,26 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="LaneOccupancyStudio · 区分忙碌时长和同时运行的任务数。" width="730">
-
-**区分忙碌时长和同时运行的任务数。**
-
-<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="LaneOccupancyStudio · 让重叠的那一刻显形。">
 
 [English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/LaneOccupancyStudio/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/LaneOccupancyStudio/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/LaneOccupancyStudio/issues)
+
+**按时间轴检查 CPU 与 GPU 任务，定位重叠时段、首次峰值和同时运行的任务。**
+
+</div>
+
+> **1 分钟上手** · [下载并解压](https://github.com/llwwx/LaneOccupancyStudio/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A · GPU contention**。全程离线。
+>
+> 流水线示例 A 中，`read` 在 0 到 4 占用 GPU，`fit` 从 3 持续到 9。两者的冲突区间是 **[3, 4)**。切到示例 B，端点刚好相接，同一通道没有冲突。
+
+时间单位须一致。重叠表示同时活动，是否超出容量需结合设备判断。 [查看输入](examples/fixture.json) · [核对结果](examples/contention.json)
+
+<a href="assets/demo.png"><img src="assets/demo.png" alt="3 到 4 之间，GPU 上的 read 与 fit 重叠，CPU 也在执行 scan。" width="100%"></a>
+
+<div align="center">
 
 [使用场景](#使用场景) · [快速开始](#快速开始) · [计算方法](#计算方法) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
-
-**1 分钟上手** · [下载并解压](https://github.com/llwwx/LaneOccupancyStudio/archive/refs/heads/main.zip)，双击 [index.html](index.html)，选择 **Example A**。全程在浏览器本地运行。
-
-流水线示例 A 中，`read` 在 0 到 4 占用 GPU，`fit` 从 3 持续到 9。两者的冲突区间是 **[3, 4)**。切到示例 B，端点刚好相接，同一通道没有冲突。
-
-时间单位须一致。重叠表示同时活动，是否超出容量需结合设备判断。 [查看输入](examples/fixture.json) · [核对结果](examples/contention.json)
 
 ## 使用场景
 
@@ -32,7 +36,9 @@
 
 1. [下载并解压 ZIP](https://github.com/llwwx/LaneOccupancyStudio/archive/refs/heads/main.zip)，在解压目录内双击 [index.html](index.html)。页面可独立离线运行，无需安装 Node.js、注册账号或启动服务器。
 2. 选择 **Overlapping lanes**。**Example A** 只剩 GPU。**Example B** 的全局峰值为 2，同通道内没有重叠，因此筛选出的表格为空。
-3. 用 **Open local JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。
+3. 用 **Open JSON** 载入本地 JSON，也可直接修改输入框。点击 **Analyze**，再用 **Download report** 保存 `report.json`。
+
+**读图提示** · 按时间从左往右读。高亮时段有两个任务共用 GPU，第三个任务同时占用 CPU。
 
 [示例 A](examples/fixture.json) · [示例 B](examples/variant.json) · [浏览器截图](assets/demo.png)
 
@@ -124,6 +130,8 @@ if (r.summary.peak_concurrency !== 3 || r.summary.busy_any !== 9) process.exitCo
 示例使用合成数据。浏览器打开的文件上限为 3,000,000 字节。输入在当前标签页内处理，导出的报告可能包含输入值。请使用唯一的 JSON 键和有限数值。编辑器使用 JavaScript 的 `JSON.parse`，重复键只保留最后一个值。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Node.js 22+ · 0BSD">
 
 [CI](.github/workflows/ci.yml) 覆盖 Linux、Windows、macOS 及 Node.js 22、24，无需安装第三方包。
 
